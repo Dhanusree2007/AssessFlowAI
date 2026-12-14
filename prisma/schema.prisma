@@ -1,0 +1,616 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum Role {
+  ADMIN
+  HOD
+  TEACHER
+  STUDENT
+}
+
+enum CourseCategory {
+  BS      // Basic Science
+  HUM     // Humanities
+  ES_G    // Engineering Science - General
+  ES_PC   // Engineering Science - Programme Core
+  ES_PE   // Engineering Science - Programme Elective
+  ES_ET   // Engineering Science - Emerging Technology
+  OE      // Open Elective
+  SL      // Self-Learning
+  SD      // Skill Development
+  VA      // Value Added
+  OC      // Off Campus
+}
+
+enum SubjectDeliveryType {
+  THEORY               // 40% CA, 60% ESE (AR2025 Clause 17.3)
+  LAB_INTEGRATED       // 50% CA, 50% ESE (AR2025 Clause 17.4)
+  LABORATORY           // 60% CA, 40% ESE (AR2025 Clause 17.5)
+  PROJECT              // 60% CA, 40% ESE (AR2025 Clause 17.6)
+  CONTINUOUS_ONLY      // 100% CA (Mini-Project, IOC, Life Skills, Standards)
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  ON_DUTY
+  MEDICAL_LEAVE
+}
+
+enum SubmissionStatus {
+  PENDING
+  SUBMITTED
+  LATE
+  GRADED
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AnnouncementScope {
+  INSTITUTION
+  DEPARTMENT
+  SUBJECT
+}
+
+enum NotificationType {
+  ASSIGNMENT
+  QUIZ
+  MARKS
+  FEEDBACK
+  ATTENDANCE
+  ANNOUNCEMENT
+  RISK_ALERT
+  CERTIFICATE
+}
+
+// ============================================================================
+// CORE IDENTITY & ACADEMIC STRUCTURE
+// ============================================================================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STUDENT)
+  isActive     Boolean  @default(true)
+  avatarUrl    String?
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  studentProfile     StudentProfile?
+  teacherProfile     TeacherProfile?
+  headedDepartments  Department[]            @relation("DepartmentHOD")
+  announcements      Announcement[]
+  notifications      Notification[]
+  attendanceMarked   Attendance[]            @relation("AttendanceMarker")
+  assignmentsCreated Assignment[]            @relation("AssignmentCreator")
+  quizzesCreated     Quiz[]                  @relation("QuizCreator")
+  caseStudiesCreated CaseStudy[]             @relation("CaseStudyCreator")
+  riskReviews        AcademicRiskIndicator[] @relation("RiskReviewer")
+
+  @@index([role, isActive])
+  @@index([email])
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  code        String   @unique // e.g., CS, EC, ME, IT
+  name        String
+  description String?
+  hodId       String?
+  hod         User?    @relation("DepartmentHOD", fields: [hodId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses       Course[]
+  subjects      Subject[]
+  students      StudentProfile[]
+  teachers      TeacherProfile[]
+  announcements Announcement[]
+
+  @@index([code])
+}
+
+model Course {
+  id           String         @id @default(cuid())
+  code         String         @unique // e.g., BE-CSE-2025
+  title        String
+  degreeType   String         @default("B.E.")
+  regulation   String         @default("AR2025-UG(Affl.)")
+  totalCredits Int            @default(160)
+  departmentId String
+  department   Department     @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  subjects     Subject[]
+  certificates Certificate[]
+
+  @@index([departmentId])
+}
+
+model Subject {
+  id                 String              @id @default(cuid())
+  code               String              @unique // e.g., CS25301
+  name               String
+  semester           Int                 @default(1)
+  credits            Float               @default(3)
+  ltp                String              @default("3-0-0")
+  category           CourseCategory      @default(ES_PC)
+  deliveryType       SubjectDeliveryType @default(THEORY)
+  internalMaxMarks   Int                 @default(40)
+  // Configurable weightage JSON summing to internalMaxMarks (default 8+8+8+8+8=40 or AR2025 split)
+  weightConfig       Json?
+  labRubricConfig    Json?               // Configurable teacher-defined lab rubric criteria
+  departmentId       String
+  department         Department          @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  courseId           String?
+  course             Course?             @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  enrollments         Enrollment[]
+  teacherAssignments  TeacherAssignment[]
+  attendances         Attendance[]
+  assignments         Assignment[]
+  quizzes             Quiz[]
+  caseStudies         CaseStudy[]
+  labRecords          LabRecord[]
+  internalAssessments InternalAssessment[]
+  performanceMetrics  PerformanceAnalytic[]
+  riskIndicators      AcademicRiskIndicator[]
+  announcements       Announcement[]
+  certificates        Certificate[]
+
+  @@index([departmentId, semester])
+  @@index([code])
+}
+
+model StudentProfile {
+  id             String     @id @default(cuid())
+  userId         String     @unique
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  registerNumber String     @unique // University Reg No e.g. 211425104001
+  semester       Int        @default(3)
+  section        String     @default("A")
+  batchYear      Int        @default(2025)
+  admissionType  String     @default("REGULAR") // REGULAR | LATERAL
+  departmentId   String
+  department     Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  enrollments           Enrollment[]
+  attendances           Attendance[]
+  assignmentSubmissions AssignmentSubmission[]
+  quizAttempts          QuizAttempt[]
+  caseStudySubmissions  CaseStudySubmission[]
+  labRecords            LabRecord[]
+  internalAssessments   InternalAssessment[]
+  performanceAnalytics  PerformanceAnalytic[]
+  riskIndicators        AcademicRiskIndicator[]
+  certificates          Certificate[]
+
+  @@index([departmentId, semester, section])
+  @@index([registerNumber])
+}
+
+model TeacherProfile {
+  id           String     @id @default(cuid())
+  userId       String     @unique
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  employeeId   String     @unique
+  designation  String     @default("Assistant Professor")
+  isAdvisor    Boolean    @default(false)
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  assignments TeacherAssignment[]
+
+  @@index([departmentId])
+}
+
+model Enrollment {
+  id           String         @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId    String
+  subject      Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  academicYear String         @default("2025-2026")
+  enrolledAt   DateTime       @default(now())
+
+  @@unique([studentId, subjectId, academicYear])
+  @@index([subjectId])
+}
+
+model TeacherAssignment {
+  id           String         @id @default(cuid())
+  teacherId    String
+  teacher      TeacherProfile @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  subjectId    String
+  subject      Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  section      String         @default("A")
+  academicYear String         @default("2025-2026")
+  assignedAt   DateTime       @default(now())
+
+  @@unique([teacherId, subjectId, section, academicYear])
+  @@index([subjectId])
+}
+
+// ============================================================================
+// ATTENDANCE, ASSIGNMENTS, QUIZZES, CASE STUDIES & LABS
+// ============================================================================
+
+model Attendance {
+  id         String           @id @default(cuid())
+  studentId  String
+  student    StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId  String
+  subject    Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  date       DateTime
+  period     Int              @default(1) // Contact hour period 1..8
+  status     AttendanceStatus @default(PRESENT)
+  remarks    String?
+  markedById String
+  markedBy   User             @relation("AttendanceMarker", fields: [markedById], references: [id], onDelete: Restrict)
+  createdAt  DateTime         @default(now())
+
+  @@unique([studentId, subjectId, date, period])
+  @@index([subjectId, date])
+  @@index([studentId, subjectId])
+}
+
+model Assignment {
+  id          String   @id @default(cuid())
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  maxMarks    Float    @default(100)
+  dueDate     DateTime
+  attachment  String?
+  createdById String
+  createdBy   User     @relation("AssignmentCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  submissions AssignmentSubmission[]
+
+  @@index([subjectId, dueDate])
+}
+
+model AssignmentSubmission {
+  id             String           @id @default(cuid())
+  assignmentId   String
+  assignment     Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  submissionText String?
+  fileName       String?
+  fileUrl        String?
+  fileSize       Int?
+  marks          Float?
+  feedback       String?
+  status         SubmissionStatus @default(SUBMITTED)
+  submittedAt    DateTime         @default(now())
+  gradedAt       DateTime?
+
+  @@unique([assignmentId, studentId])
+  @@index([studentId])
+}
+
+model Quiz {
+  id              String   @id @default(cuid())
+  subjectId       String
+  subject         Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title           String
+  description     String?
+  durationMinutes Int      @default(20)
+  maxMarks        Float    @default(20)
+  opensAt         DateTime
+  closesAt        DateTime
+  isPublished     Boolean  @default(true)
+  createdById     String
+  createdBy       User     @relation("QuizCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  questions QuizQuestion[]
+  attempts  QuizAttempt[]
+
+  @@index([subjectId, closesAt])
+}
+
+model QuizQuestion {
+  id                 String @id @default(cuid())
+  quizId             String
+  quiz               Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  orderIndex         Int    @default(0)
+  prompt             String
+  options            Json   // string[]
+  correctOptionIndex Int    // NEVER serialized to student responses before quiz.closesAt
+  explanation        String?
+  marks              Float  @default(1)
+
+  @@index([quizId, orderIndex])
+}
+
+model QuizAttempt {
+  id          String         @id @default(cuid())
+  quizId      String
+  quiz        Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers     Json           // Record<questionId, number>
+  score       Float          @default(0)
+  maxScore    Float          @default(0)
+  startedAt   DateTime       @default(now())
+  submittedAt DateTime?
+
+  @@unique([quizId, studentId])
+  @@index([studentId])
+}
+
+model CaseStudy {
+  id          String   @id @default(cuid())
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title       String
+  scenario    String
+  maxMarks    Float    @default(20)
+  dueDate     DateTime
+  createdById String
+  createdBy   User     @relation("CaseStudyCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rubrics     Rubric[]
+  submissions CaseStudySubmission[]
+
+  @@index([subjectId, dueDate])
+}
+
+model Rubric {
+  id          String    @id @default(cuid())
+  caseStudyId String
+  caseStudy   CaseStudy @relation(fields: [caseStudyId], references: [id], onDelete: Cascade)
+  criterion   String
+  description String
+  maxPoints   Float
+  orderIndex  Int       @default(0)
+
+  @@index([caseStudyId])
+}
+
+model CaseStudySubmission {
+  id           String           @id @default(cuid())
+  caseStudyId  String
+  caseStudy    CaseStudy        @relation(fields: [caseStudyId], references: [id], onDelete: Cascade)
+  studentId    String
+  student      StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  analysisText String
+  fileUrl      String?
+  rubricScores Json?            // Record<rubricId, number>
+  totalScore   Float?
+  feedback     String?
+  status       SubmissionStatus @default(SUBMITTED)
+  submittedAt  DateTime         @default(now())
+  gradedAt     DateTime?
+
+  @@unique([caseStudyId, studentId])
+  @@index([studentId])
+}
+
+model LabRecord {
+  id                  String           @id @default(cuid())
+  subjectId           String
+  subject             Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  studentId           String
+  student             StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  experimentNo        Int
+  experimentDate      DateTime
+  topic               String
+  aim                 String
+  algorithm           String
+  code                String
+  output              String
+  result              String
+  explanation         String?
+  fileName            String?
+  filePath            String?
+  fileUrl             String?
+  fileSize            Int?
+  mimeType            String?
+  submissionType      String           @default("FORM") // FORM | PDF
+  extractionStatus    String           @default("NONE") // NONE | EXTRACTED | OCR_PARTIAL | FAILED | MANUAL_REQUIRED
+  extractedData       Json?
+  aiEvaluationStatus  String           @default("PENDING") // PENDING | PROVISIONAL | APPROVED | EDITED | REJECTED | MANUAL_REQUIRED
+  aiCriterionScores   Json?
+  aiTotalMarks        Float?
+  aiConfidence        String?          // HIGH | MEDIUM | LOW
+  aiMissingSections   Json?
+  aiTechnicalIssues   Json?
+  aiSuggestedFeedback String?
+  teacherDecision     String?          // APPROVED_AI | EDITED_AI | MANUAL_OVERRIDE
+  reviewedById        String?
+  marks               Float?
+  maxMarks            Float            @default(10)
+  feedback            String?
+  status              SubmissionStatus @default(SUBMITTED)
+  submittedAt         DateTime         @default(now())
+  reviewedAt          DateTime?
+
+  evaluationHistory LabEvaluationHistory[]
+
+  @@unique([subjectId, studentId, experimentNo])
+  @@index([studentId, subjectId])
+}
+
+model LabEvaluationHistory {
+  id               String    @id @default(cuid())
+  labRecordId      String
+  labRecord        LabRecord @relation(fields: [labRecordId], references: [id], onDelete: Cascade)
+  actorId          String?
+  actorName        String
+  actorRole        String
+  action           String    // UPLOADED | AI_EVALUATED | AI_FAILED | TEACHER_APPROVED | TEACHER_EDITED | TEACHER_REJECTED_MANUAL
+  provisionalMarks Float?
+  finalMarks       Float?
+  notes            String?
+  details          Json?
+  createdAt        DateTime  @default(now())
+
+  @@index([labRecordId, createdAt])
+}
+
+// ============================================================================
+// INTERNAL ASSESSMENT (OUT OF 40), ANALYTICS, RISK & CERTIFICATES
+// ============================================================================
+
+model InternalAssessment {
+  id                 String         @id @default(cuid())
+  studentId          String
+  student            StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId          String
+  subject            Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  assignmentMarks    Float          @default(0)
+  quizMarks          Float          @default(0)
+  caseStudyMarks     Float          @default(0)
+  labMarks           Float          @default(0)
+  attendanceMarks    Float          @default(0)
+  totalMarks         Float          @default(0) // Out of 40 (or subject.internalMaxMarks)
+  attendancePct      Float          @default(0)
+  isExamEligible     Boolean        @default(true) // AR2025 >= 80% attendance check
+  medicalCondonation Boolean        @default(false)
+  configSnapshot     Json?
+  updatedAt          DateTime       @updatedAt
+
+  @@unique([studentId, subjectId])
+  @@index([subjectId])
+}
+
+model PerformanceAnalytic {
+  id             String         @id @default(cuid())
+  studentId      String
+  student        StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId      String
+  subject        Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  summaryText    String
+  trendDirection String         @default("STABLE") // IMPROVING | STABLE | DECLINING
+  predictedBand  String?        // Projected AR2025 grade band (S, A+, A, etc.)
+  metricsSnapshot Json
+  generatedAt    DateTime       @default(now())
+
+  @@unique([studentId, subjectId])
+  @@index([studentId])
+}
+
+model AcademicRiskIndicator {
+  id              String         @id @default(cuid())
+  studentId       String
+  student         StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId       String
+  subject         Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  riskLevel       RiskLevel      @default(LOW)
+  reasons         Json           // string[] explainable triggers
+  advisoryNote    String
+  teacherDecision String?        // Teacher's final human decision (advisory-only AI)
+  reviewedById    String?
+  reviewedBy      User?          @relation("RiskReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt      DateTime?
+  updatedAt       DateTime       @updatedAt
+
+  @@unique([studentId, subjectId])
+  @@index([riskLevel])
+}
+
+model Certificate {
+  id               String         @id @default(cuid())
+  verificationCode String         @unique // e.g., AF-2025-CS25301-8F4A2B
+  studentId        String
+  student          StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId        String?
+  subject          Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?        @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  title            String
+  gradeAchieved    String
+  internalMarks    Float          @default(0)
+  maxMarks         Int            @default(40)
+  attendancePct    Float          @default(0)
+  scoreSummary     String
+  issuedAt         DateTime       @default(now())
+
+  @@unique([studentId, subjectId])
+  @@index([studentId])
+  @@index([verificationCode])
+}
+
+// ============================================================================
+// COMMUNICATION & SYSTEM SETTINGS
+// ============================================================================
+
+model Announcement {
+  id           String            @id @default(cuid())
+  title        String
+  content      String
+  scope        AnnouncementScope @default(INSTITUTION)
+  isPinned     Boolean           @default(false)
+  departmentId String?
+  department   Department?       @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  subjectId    String?
+  subject      Subject?          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  authorId     String
+  author       User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt    DateTime          @default(now())
+
+  @@index([scope, departmentId, createdAt])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      NotificationType
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  @@index([userId, isRead, createdAt])
+}
+
+model AcademicSetting {
+  id                  String   @id @default("default")
+  institutionName     String   @default("AssessFlowAI Institute of Technology")
+  regulationCode      String   @default("AR2025-UG(Affl.)")
+  academicYear        String   @default("2025-2026")
+  activeSemesterType  String   @default("ODD") // ODD | EVEN
+  minAttendancePct    Float    @default(80)    // AR2025 Clause 11.2
+  condonationMinPct   Float    @default(70)    // AR2025 Clause 11.4
+  defaultWeights      Json     // { assignment: 8, quiz: 8, caseStudy: 8, lab: 8, attendance: 8 }
+  attendanceMode      String   @default("PROPORTIONAL") // PROPORTIONAL | AR2025_BANDS
+  riskThresholds      Json     // { attendanceWarning: 80, marksWarningPct: 55, missingAssignmentsLimit: 2 }
+  updatedAt           DateTime @updatedAt
+}

@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# uploaded assignment/submission artifacts
+/uploads
 
 # vercel
 .vercel
@@ -39,3 +43,26 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# production builds
+build/
+dist/
+
+# testing
+coverage/
+
+# local environment
+.vercel/
+
+# operating system
+.DS_Store
+Thumbs.db
+
+.next_stale_*/
