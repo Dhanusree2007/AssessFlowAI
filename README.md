@@ -421,7 +421,7 @@ When `NEXT_PUBLIC_ENABLE_DEMO_LOGIN="true"` is enabled and `npm run db:seed` has
 
 **AssessFlowAI** — *From Performance to Potential*
 
-Developed by [**Dhanusree2007**](https://github.com/Dhanusree2007) • Engineered with **Google Antigravity** & **IBM Bob**
+Developed by [**Dhanusree2007**](https://github.com/Dhanusree2007) • Engineered with **IBM Bob**
 
 <sub>Next.js 16 • React 19 • TypeScript • Tailwind CSS v4 • Prisma ORM • Supabase PostgreSQL • Recharts</sub>
 
