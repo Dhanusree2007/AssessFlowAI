@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390" role="img" aria-label="AI PDF Lab Evaluation Workflow">
+  <defs>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="390" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect width="1120" height="58" rx="16" fill="url(#hdr)" />
+  <rect y="40" width="1120" height="18" fill="url(#hdr)" />
+  <text x="28" y="36" fill="#ffffff" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="800">
+    AI-Powered PDF Lab Evaluation Pipeline (Human-in-the-Loop)
+  </text>
+  <text x="1092" y="35" text-anchor="end" fill="#5eead4" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700">
+    PROVISIONAL UNTIL TEACHER APPROVAL
+  </text>
+
+  <!-- Row 1 Cards -->
+  <g transform="translate(28, 84)" font-family="Segoe UI, Inter, sans-serif">
+    <!-- Step 1 -->
+    <rect width="322" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+    <rect width="322" height="4" rx="2" fill="#1d4ed8" />
+    <circle cx="24" cy="28" r="12" fill="#1d4ed8" />
+    <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">1</text>
+    <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">Student PDF Upload</text>
+    <text x="16" y="56" fill="#475569" font-size="11.5">• Validates .pdf MIME, size (&lt;=10 MB) &amp; %PDF-</text>
+    <text x="16" y="74" fill="#475569" font-size="11.5">• Rejects corrupted / password-locked PDFs</text>
+    <text x="16" y="92" fill="#475569" font-size="11.5">• Stored outside public/ behind RBAC stream</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="326" y1="53" x2="366" y2="53" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow)" />
+
+    <!-- Step 2 -->
+    <g transform="translate(370, 0)">
+      <rect width="322" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+      <rect width="322" height="4" rx="2" fill="#2563eb" />
+      <circle cx="24" cy="28" r="12" fill="#2563eb" />
+      <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">2</text>
+      <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">Extraction &amp; OCR Fallback</text>
+      <text x="16" y="56" fill="#475569" font-size="11.5">• unpdf page-by-page extraction + pageRefs</text>
+      <text x="16" y="74" fill="#475569" font-size="11.5">• tesseract.js OCR for embedded image pages</text>
+      <text x="16" y="92" fill="#475569" font-size="11.5">• Flags unreadable scans as MANUAL_REQUIRED</text>
+    </g>
+
+    <!-- Arrow 2->3 -->
+    <line x1="696" y1="53" x2="736" y2="53" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow)" />
+
+    <!-- Step 3 -->
+    <g transform="translate(740, 0)">
+      <rect width="322" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+      <rect width="322" height="4" rx="2" fill="#0d9488" />
+      <circle cx="24" cy="28" r="12" fill="#0d9488" />
+      <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">3</text>
+      <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">Rubric &amp; Code Analysis</text>
+      <text x="16" y="56" fill="#475569" font-size="11.5">• Configurable 10-mark teacher rubric</text>
+      <text x="16" y="74" fill="#475569" font-size="11.5">• Evaluates Aim, Algorithm, Code, I/O, Result</text>
+      <text x="16" y="92" fill="#475569" font-size="11.5">• Detects missing sections &amp; syntax issues</text>
+    </g>
+  </g>
+
+  <!-- Connector down from Step 3 to Step 4 -->
+  <path d="M 929 190 L 929 214 L 189 214 L 189 224" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+
+  <!-- Row 2 Cards -->
+  <g transform="translate(28, 228)" font-family="Segoe UI, Inter, sans-serif">
+    <!-- Step 4 -->
+    <rect width="322" height="106" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
+    <circle cx="24" cy="28" r="12" fill="#0d9488" />
+    <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">4</text>
+    <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">Provisional AI Report</text>
+    <text x="16" y="56" fill="#334155" font-size="11.5">• Inline PDF preview + download endpoint</text>
+    <text x="16" y="74" fill="#334155" font-size="11.5">• Criterion rationale + Page X badges</text>
+    <text x="16" y="92" fill="#0f766e" font-size="11.5" font-weight="700">• Final marks remain NULL until approved</text>
+
+    <line x1="326" y1="53" x2="366" y2="53" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow)" />
+
+    <!-- Step 5 -->
+    <g transform="translate(370, 0)">
+      <rect width="322" height="106" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+      <circle cx="24" cy="28" r="12" fill="#1d4ed8" />
+      <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">5</text>
+      <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">Instructor Review Actions</text>
+      <text x="16" y="56" fill="#1e3a8a" font-size="11.5" font-weight="700">✓ Approve AI Marks (duplicate-guarded)</text>
+      <text x="16" y="74" fill="#1e3a8a" font-size="11.5" font-weight="700">✎ Edit Criterion / Total Marks &amp; Feedback</text>
+      <text x="16" y="92" fill="#be123c" font-size="11.5" font-weight="700">✕ Reject AI &amp; Evaluate Manually</text>
+    </g>
+
+    <line x1="696" y1="53" x2="736" y2="53" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow)" />
+
+    <!-- Step 6 -->
+    <g transform="translate(740, 0)">
+      <rect width="322" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+      <circle cx="24" cy="28" r="12" fill="#0f172a" />
+      <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">6</text>
+      <text x="44" y="32" fill="#0f172a" font-size="14" font-weight="800">DB Sync &amp; Audit History</text>
+      <text x="16" y="56" fill="#475569" font-size="11.5">• Logs LabEvaluationHistory audit entry</text>
+      <text x="16" y="74" fill="#475569" font-size="11.5">• Recalculates 40-mark InternalAssessment</text>
+      <text x="16" y="92" fill="#475569" font-size="11.5">• Updates Risk, Analytics &amp; Notifications</text>
+    </g>
+  </g>
+
+  <!-- Responsible AI Notice Bar -->
+  <rect x="28" y="348" width="1064" height="28" rx="8" fill="#0f172a" />
+  <text x="560" y="366" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="600">
+    Responsible AI Policy: <tspan fill="#5eead4" font-weight="700">AI-generated marks are recommendations. Final evaluation and approval remain with the course instructor.</tspan>
+  </text>
+</svg>

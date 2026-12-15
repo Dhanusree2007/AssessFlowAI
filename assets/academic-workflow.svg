@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" width="1120" height="330" role="img" aria-label="Academic Assessment and AR2025 Workflow">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="330" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect width="1120" height="52" rx="16" fill="#0f172a" />
+  <rect y="36" width="1120" height="16" fill="#0f172a" />
+  <text x="28" y="33" fill="#ffffff" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="800">
+    Academic Assessment, AR2025 Compliance &amp; Certification Flow
+  </text>
+
+  <!-- Left: 5 Weighted Components -->
+  <g transform="translate(28, 76)" font-family="Segoe UI, Inter, sans-serif">
+    <rect width="260" height="226" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="16" y="26" fill="#0f172a" font-size="13.5" font-weight="800">Configurable Components</text>
+    <text x="16" y="42" fill="#64748b" font-size="11">Default 8 x 5 = 40 Marks</text>
+
+    <rect x="16" y="56" width="228" height="26" rx="6" fill="#dbeafe" />
+    <text x="26" y="73" fill="#1e3a8a" font-size="11.5" font-weight="700">Assignments</text>
+    <text x="234" y="73" text-anchor="end" fill="#1d4ed8" font-size="11.5" font-weight="800">8 pts</text>
+
+    <rect x="16" y="88" width="228" height="26" rx="6" fill="#dbeafe" />
+    <text x="26" y="105" fill="#1e3a8a" font-size="11.5" font-weight="700">Timed Online Quizzes</text>
+    <text x="234" y="105" text-anchor="end" fill="#1d4ed8" font-size="11.5" font-weight="800">8 pts</text>
+
+    <rect x="16" y="120" width="228" height="26" rx="6" fill="#ccfbf1" />
+    <text x="26" y="137" fill="#115e59" font-size="11.5" font-weight="700">Rubric Case Studies</text>
+    <text x="234" y="137" text-anchor="end" fill="#0d9488" font-size="11.5" font-weight="800">8 pts</text>
+
+    <rect x="16" y="152" width="228" height="26" rx="6" fill="#ccfbf1" />
+    <text x="26" y="169" fill="#115e59" font-size="11.5" font-weight="700">Digital / AI Lab Records</text>
+    <text x="234" y="169" text-anchor="end" fill="#0d9488" font-size="11.5" font-weight="800">8 pts</text>
+
+    <rect x="16" y="184" width="228" height="26" rx="6" fill="#e2e8f0" />
+    <text x="26" y="201" fill="#0f172a" font-size="11.5" font-weight="700">Attendance (AR2025 Cl.11)</text>
+    <text x="234" y="201" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="800">8 pts</text>
+  </g>
+
+  <line x1="292" y1="189" x2="332" y2="189" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr2)" />
+
+  <!-- Center: Internal Engine & AR2025 Gate -->
+  <g transform="translate(336, 76)" font-family="Segoe UI, Inter, sans-serif">
+    <rect width="236" height="226" rx="12" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="16" y="28" fill="#1e3a8a" font-size="13.5" font-weight="800">Internal Marks Engine</text>
+    <text x="16" y="54" fill="#334155" font-size="11.5">• Syncs on grade/attendance</text>
+    <text x="16" y="74" fill="#334155" font-size="11.5">• Supports Proportional OR</text>
+    <text x="24" y="90" fill="#334155" font-size="11.5">AR2025 Cl. 11.3 Bands</text>
+    <text x="16" y="114" fill="#334155" font-size="11.5">• AR2025 80% Eligibility Gate</text>
+    <text x="24" y="130" fill="#334155" font-size="11.5">(70% Medical Condonation)</text>
+    <rect x="16" y="150" width="204" height="58" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="118" y="172" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">AR2025 Grading Scale</text>
+    <text x="118" y="192" text-anchor="middle" fill="#475569" font-size="11">S(10) A+(9) A(8) B+(7) B(6.5) C+(6) C(5)</text>
+  </g>
+
+  <line x1="576" y1="189" x2="616" y2="189" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr2)" />
+
+  <!-- Right-Mid: Explainable Risk & Analytics -->
+  <g transform="translate(620, 76)" font-family="Segoe UI, Inter, sans-serif">
+    <rect width="224" height="226" rx="12" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="16" y="28" fill="#92400e" font-size="13.5" font-weight="800">Advisory Risk &amp; Trends</text>
+    <text x="16" y="54" fill="#78350f" font-size="11.5">• Attendance &lt; 80% / &lt; 75%</text>
+    <text x="16" y="74" fill="#78350f" font-size="11.5">• Continuous marks &lt; 55%</text>
+    <text x="16" y="94" fill="#78350f" font-size="11.5">• Missing assignments count</text>
+    <text x="16" y="114" fill="#78350f" font-size="11.5">• Quiz/Lab score trajectory</text>
+    <rect x="16" y="138" width="192" height="70" rx="8" fill="#ffffff" stroke="#fde68a" />
+    <text x="112" y="160" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">Instructor Decision First</text>
+    <text x="112" y="178" text-anchor="middle" fill="#78350f" font-size="10.5">Flags are advisory; teachers</text>
+    <text x="112" y="193" text-anchor="middle" fill="#78350f" font-size="10.5">record final mentoring actions</text>
+  </g>
+
+  <line x1="848" y1="189" x2="888" y2="189" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr2)" />
+
+  <!-- Right: Verified Certificates -->
+  <g transform="translate(892, 76)" font-family="Segoe UI, Inter, sans-serif">
+    <rect width="200" height="226" rx="12" fill="#f0fdfa" stroke="#5eead4" />
+    <text x="16" y="28" fill="#0f766e" font-size="13.5" font-weight="800">Verified Certificates</text>
+    <text x="16" y="54" fill="#134e4a" font-size="11.5">• Enrolled + &gt;=80% Att</text>
+    <text x="16" y="74" fill="#134e4a" font-size="11.5">• &gt;=50% Internal Score</text>
+    <text x="16" y="94" fill="#134e4a" font-size="11.5">• Unique DB constraint</text>
+    <text x="16" y="114" fill="#134e4a" font-size="11.5">• Auto-synced on update</text>
+    <rect x="16" y="142" width="168" height="66" rx="8" fill="#0f172a" />
+    <text x="100" y="166" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, monospace" font-size="11" font-weight="700">AF-2025-CS25301-...</text>
+    <text x="100" y="188" text-anchor="middle" fill="#e2e8f0" font-size="10.5">Public /api/certificates/verify</text>
+  </g>
+</svg>

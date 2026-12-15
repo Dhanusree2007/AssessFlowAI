@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AssessFlowAI — From Performance to Potential">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091124" />
+      <stop offset="52%" stop-color="#0f2347" />
+      <stop offset="100%" stop-color="#0b3b49" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" />
+
+  <!-- Subtle Glow Orbs -->
+  <circle cx="1020" cy="60" r="170" fill="#14b8a6" fill-opacity="0.12" />
+  <circle cx="220" cy="290" r="190" fill="#2563eb" fill-opacity="0.14" />
+
+  <!-- Top Accent Line -->
+  <rect x="0" y="0" width="1200" height="5" rx="3" fill="url(#accentGrad)" />
+
+  <!-- Left Brand Emblem -->
+  <g transform="translate(64, 62)">
+    <rect width="68" height="68" rx="16" fill="url(#accentGrad)" />
+    <path d="M34 17 L54 27 L34 37 L14 27 Z" fill="#ffffff" />
+    <path d="M21 33 L21 44 C21 48 27 52 34 52 C41 52 47 48 47 44 L47 33 L34 39.5 Z" fill="#e2e8f0" />
+    <line x1="51" y1="29" x2="51" y2="45" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="51" cy="46.5" r="2.5" fill="#99f6e4" />
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="150" y="96" fill="#ffffff" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">
+    AssessFlow<tspan fill="#2dd4bf">AI</tspan>
+  </text>
+  <text x="152" y="126" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">
+    AI-Enabled Academic Assessment &amp; Student-Support Platform
+  </text>
+
+  <!-- Tagline Badge -->
+  <rect x="64" y="160" width="286" height="34" rx="17" fill="#0d9488" fill-opacity="0.22" stroke="#2dd4bf" stroke-opacity="0.55" />
+  <circle cx="84" cy="177" r="4.5" fill="#2dd4bf" />
+  <text x="98" y="182" fill="#99f6e4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4">
+    FROM PERFORMANCE TO POTENTIAL
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 218)" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">
+    <rect x="0" y="0" width="136" height="30" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="68" y="19" text-anchor="middle" fill="#e2e8f0">4-Role RBAC Portals</text>
+
+    <rect x="148" y="0" width="154" height="30" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="225" y="19" text-anchor="middle" fill="#e2e8f0">AI PDF Lab Evaluator</text>
+
+    <rect x="314" y="0" width="158" height="30" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="393" y="19" text-anchor="middle" fill="#e2e8f0">AR2025-UG(Affl.) Ready</text>
+
+    <rect x="484" y="0" width="166" height="30" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="567" y="19" text-anchor="middle" fill="#e2e8f0">40-Mark Internal Engine</text>
+  </g>
+
+  <!-- Right Metric Cards Graphic -->
+  <g transform="translate(790, 48)">
+    <rect width="346" height="224" rx="16" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.2" />
+    <text x="22" y="34" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">
+      CONTINUOUS ASSESSMENT ENGINE
+    </text>
+
+    <!-- Mini Stacked Bars -->
+    <g transform="translate(22, 54)" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">
+      <text x="0" y="12">Assignments</text>
+      <rect x="108" y="2" width="180" height="12" rx="6" fill="#1e293b" />
+      <rect x="108" y="2" width="162" height="12" rx="6" fill="#2563eb" />
+      <text x="302" y="12" text-anchor="end" fill="#93c5fd" font-weight="700">8/8</text>
+
+      <text x="0" y="40">Online Quizzes</text>
+      <rect x="108" y="30" width="180" height="12" rx="6" fill="#1e293b" />
+      <rect x="108" y="30" width="144" height="12" rx="6" fill="#3b82f6" />
+      <text x="302" y="40" text-anchor="end" fill="#93c5fd" font-weight="700">8/8</text>
+
+      <text x="0" y="68">Case Studies</text>
+      <rect x="108" y="58" width="180" height="12" rx="6" fill="#1e293b" />
+      <rect x="108" y="58" width="152" height="12" rx="6" fill="#0d9488" />
+      <text x="302" y="68" text-anchor="end" fill="#5eead4" font-weight="700">8/8</text>
+
+      <text x="0" y="96">AI Lab Records</text>
+      <rect x="108" y="86" width="180" height="12" rx="6" fill="#1e293b" />
+      <rect x="108" y="86" width="170" height="12" rx="6" fill="#14b8a6" />
+      <text x="302" y="96" text-anchor="end" fill="#5eead4" font-weight="700">8/8</text>
+
+      <text x="0" y="124">Attendance</text>
+      <rect x="108" y="114" width="180" height="12" rx="6" fill="#1e293b" />
+      <rect x="108" y="114" width="160" height="12" rx="6" fill="#38bdf8" />
+      <text x="302" y="124" text-anchor="end" fill="#7dd3fc" font-weight="700">8/8</text>
+    </g>
+
+    <line x1="22" y1="194" x2="324" y2="194" stroke="#334155" />
+    <text x="22" y="212" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="600">
+      Total Scale: <tspan fill="#ffffff" font-weight="800">40 Marks</tspan>
+    </text>
+    <text x="324" y="212" text-anchor="end" fill="#2dd4bf" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700">
+      80% AR2025 Gate
+    </text>
+  </g>
+</svg>
