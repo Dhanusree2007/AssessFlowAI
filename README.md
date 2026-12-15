@@ -37,8 +37,21 @@
 
 ---
 
+</div>
+
+---
+
 > **AssessFlowAI** is a commercial-grade academic assessment and student-support SaaS platform built for colleges under **Academic Regulations 2025 (AR2025)**. It centralizes attendance tracking, assignments, timed online quizzes, rubric-evaluated case studies, AI-assisted digital laboratory records (digital + scanned PDFs with OCR), configurable 40-mark internal calculations, explainable risk advisories, and uniquely verifiable course completion certificates.
 
+---
+
+## 🌐 Live Project Demo
+
+**Explore the deployed AssessFlowAI application:**
+
+🔗 **[Visit AssessFlowAI – Live Website](https://assessflow-ai.vercel.app/)**
+
+---
 ---
 
 ## 🎬 Live Platform Walkthrough
